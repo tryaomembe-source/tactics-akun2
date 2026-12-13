@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Tactics — Wardens of the Ashen Vale</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%23ff8a3d%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>Emberfall Tactics</h1>
+        <p id="chapter-line">Chapter 1 · The Broken Ford</p>
+      </div>
+    </div>
+    <div id="turn-order" aria-label="Turn order"></div>
+    <div id="phase-box">
+      <div id="phase-banner">Player Phase</div>
+      <div id="turn-count">Turn 1</div>
+    </div>
+    <button id="end-turn" type="button">End Turn <span>E</span></button>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="864" height="648"></canvas>
+      <div id="objective-bar">
+        <strong>Objective</strong>
+        <span id="objective-text">Rout the ash raiders — defeat every enemy.</span>
+        <span id="army-count"></span>
+      </div>
+      <div id="overlay" hidden>
+        <div id="overlay-card">
+          <h2 id="overlay-title">Victory</h2>
+          <p id="overlay-body"></p>
+          <div id="overlay-stats"></div>
+          <button id="overlay-button" type="button">Continue</button>
+        </div>
+      </div>
+      <div id="tutorial" hidden>
+        <div id="tutorial-card">
+          <h2>How to command the Wardens</h2>
+          <ul>
+            <li><b>Click a hero</b> — blue tiles are movement, red tiles are attack range.</li>
+            <li><b>Click a red-ringed enemy</b> to see the damage forecast, then click again to strike.</li>
+            <li><b>Terrain matters:</b> forest hides you, hills extend bows, forts heal, rivers block.</li>
+            <li><b>Combine abilities:</b> the Scout's Mark makes the Archer hit far harder.</li>
+            <li>Keys: <b>Tab</b> next hero · <b>Space</b> wait · <b>E</b> end turn · <b>Esc</b> cancel.</li>
+          </ul>
+          <button id="tutorial-button" type="button">To battle</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="side-panel">
+      <section class="panel" id="unit-panel">
+        <h3 id="unit-name">Select a Warden</h3>
+        <p id="unit-class">Five heroes hold the ford. Click one to move.</p>
+        <div id="unit-hpbar"><div id="unit-hpfill"></div><span id="unit-hptext"></span></div>
+        <dl id="unit-stats"></dl>
+        <p id="unit-ability"></p>
+        <div id="unit-actions">
+          <button id="ability-button" type="button" disabled>Ability</button>
+          <button id="wait-button" type="button" disabled>Wait</button>
+          <button id="undo-button" type="button" disabled>Undo move</button>
+        </div>
+      </section>
+
+      <section class="panel" id="forecast-panel">
+        <h3>Combat forecast</h3>
+        <div id="forecast-body">Hover or click an enemy in range to preview damage, hit chance and the counterattack before you commit.</div>
+      </section>
+
+      <section class="panel" id="intent-panel">
+        <h3>Enemy intent</h3>
+        <ul id="intent-list"></ul>
+      </section>
+
+      <section class="panel" id="terrain-panel">
+        <h3 id="terrain-name">Ashen Vale</h3>
+        <p id="terrain-text">Ember ash drifts over the ford. Hover a tile to inspect its terrain.</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="log-bar">
+    <span id="log-label">Battle log</span>
+    <ol id="battle-log"></ol>
+    <button id="restart-button" type="button">Restart chapter</button>
+    <button id="sound-button" type="button">Sound: on</button>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
