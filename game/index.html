@@ -1,32 +1,42 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Emberfall Tactics: Ashen Crown</title>
-<link rel="stylesheet" href="style.css"></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurelion Tactics — Ember Crown</title>
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
-<div id="wrap">
+<div id="app">
   <header id="topbar">
-    <div id="title">🔥 EMBERFALL TACTICS <span>Ashen Crown</span></div>
-    <div id="mission"></div>
-    <div id="turnInfo"></div>
-    <div id="controls">
-      <button id="btnAbility">✦ Ability (Q)</button>
-      <button id="btnWait">Wait (W)</button>
-      <button id="btnEnd">End Turn ▶ (Space)</button>
-      <button id="btnHelp">? Help</button>
-      <button id="btnSound">🔊</button>
+    <div id="brand"><span id="brandMark">◆</span> AURELION TACTICS <span id="brandSub">Ember Crown</span></div>
+    <div id="objectiveBar">—</div>
+    <div id="topBtns">
+      <button id="btnHelp" title="Tutorial (H)">? Help</button>
+      <button id="btnSpeed" title="Animation speed">▶ 1×</button>
+      <button id="btnMute" title="Sound (M)">♪ On</button>
+      <button id="btnSave" title="Save campaign">Save</button>
+      <button id="btnEnd" title="End turn (Space)">End Turn ⏭</button>
     </div>
   </header>
-  <div id="turnOrder" title="Turn order"></div>
   <main id="stage">
-    <canvas id="board" width="980" height="700"></canvas>
+    <section id="boardWrap">
+      <canvas id="board" width="920" height="660"></canvas>
+      <div id="phaseBanner" class="hidden"><div id="phaseText">PLAYER PHASE</div><div id="phaseSub"></div></div>
+      <div id="overlay" class="hidden"></div>
+      <div id="tooltip" class="hidden"></div>
+    </section>
     <aside id="side">
-      <section id="unitCard"></section>
-      <section id="forecast"></section>
-      <section id="legend"></section>
-      <section id="log"></section>
+      <div id="turnCard" class="card"></div>
+      <canvas id="minimap" width="308" height="118"></canvas>
+      <div id="unitCard" class="card"></div>
+      <div id="forecastCard" class="card hidden"></div>
+      <div id="actionBar"></div>
+      <div id="logCard" class="card"><div class="cardTitle">Battle Log</div><div id="log"></div></div>
+      <div id="keysHint">Arrows/WASD cursor · Enter select · Tab next hero · Esc cancel · Space end turn · U undo · M mute</div>
     </aside>
   </main>
-  <div id="overlay"></div>
 </div>
-<script type="module" src="js/app.js"></script>
-</body></html>
+<script src="game.js"></script>
+</body>
+</html>

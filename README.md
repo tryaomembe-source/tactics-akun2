@@ -1,33 +1,91 @@
-# 🔥 Emberfall Tactics: Ashen Crown
+# Aurelion Tactics — Ember Crown
 
-[![make.fun bounty](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
+[![make.fun](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
 [![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/tryaomembe-source/tactics-akun2/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
 [![reward](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/tryaomembe-source/tactics-akun2/reward.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
 
-A complete, original turn-based tactics game that plays offline in a desktop browser from static files — no network, no build step, keyboard + mouse.
+The Ember Tyrant stole the crown — and the dawn with it. **Aurelion Tactics —
+Ember Crown** is an original turn-based tactics game: lead six exiled heroes
+across river, ruin and lava in a three-chapter campaign and win back the sunrise.
 
-## The game
-Command **7 heroes** (Ember Knight, Ash Archer, Cinder Mage, Dawn Cleric, Smoke Rogue, Storm Lancer, War Bard) across **3 chapters + an endless Arena** on a 14×10 grid against **8 enemy kinds**, up to the Ashen Warlord and his cinder drake.
+![Cover battle at the Emberwood crossing](screenshots/01-cover.png)
 
-- **Damage forecast** before every attack: damage, hit %, crit %, counterattack, lethal marker — and *why* (forest cover, high ground, river).
-- **Telegraphed enemy intent**: dashed arrows show who each foe will hit next turn, and for how much.
-- **Initiative turn-order strip**, movement/attack range overlays that never hide the board.
-- **Per-hero abilities** on cooldown: Meteor 3×3 AoE + Burn, Piercing Shot, Shadow Dash strike, Thunder Javelin stun, Dawn Mend heal, Shield Wall, Rallying Horn refresh.
-- **Interactive terrain**: explosive powder barrels (chain reactions), healing shrines, lava vents that erupt every 3rd turn with a ⚠ telegraph, forest cover, high ground, rivers and bridges.
-- Status effects (Burn/Stun/Shield/buffs), animated attacks, projectiles, particles, floating combat text, screen shake, WebAudio SFX, tutorial/help overlay, and **S/A/B/C rank** at victory.
+## The campaign
 
-## Play
-Serve `game/` with any static server and open `index.html`, or just open the file in Chrome.
-Click a hero → blue tiles move, red tiles attack. `Q` ability · `W` wait · `Space` end turn · arrow keys + `Enter` for full keyboard play.
+| Chapter | Objective | Battlefield |
+| --- | --- | --- |
+| I — The Emberwood Crossing | Rout all enemies | Forest, river and twin stone bridges |
+| II — Ruins of the Sun Court | Defeat Warlord Grumsh | Broken pillars, forts, war-bell reinforcements |
+| III — The Ember Throne | Seize the throne | Lava flows, aether crystals, a two-phase tyrant |
 
-## Structure
-- `game/index.html` + `game/style.css` — page and HUD
-- `game/js/data.js` — classes, terrain, chapters, arena waves
-- `game/js/engine.js` — battle state, pathfinding, forecast, combat, abilities, enemy AI, rank
-- `game/js/render.js` — canvas battlefield: tiles, decor, lighting, overlays, intent arrows, FX
-- `game/js/audio.js` — WebAudio synth SFX (no audio files)
-- `game/js/app.js` — input, HUD/forecast panels, menus, tutorial
-- `main.ts` — copies `game/` + `screenshots/` to `/output` and writes `dossier.json` via `vendor/makefun-game.ts`
+Each chapter ends with a scored victory screen — enemies defeated, heroes
+standing, remaining HP and speed bonus combine into a **rank S / A / B** and a
+running campaign score.
 
-## License
-MIT (SPDX-License-Identifier: MIT) — see LICENSE.
+## The six exiles
+
+- **Kael, Ember Blade** — exiled prince; *Whirlwind* strikes every adjacent foe.
+- **Lyra, Dawn Archer** — *Starfall Shot*: a sure-hit snipe at range 2–5.
+- **Mira, Sun Cleric** — *Radiant Mend* heals allies and grants Shield.
+- **Sorin, Pyromancer** — *Meteor*: a heavy area blast from three tiles away.
+- **Nyx, Umbral Rogue** — *Shadowstep* teleport; her blades poison.
+- **Bram, Aegis Paladin** — *Aegis Roar* buffs allies and can stun foes.
+
+Against them: goblins, orc brutes, cult pyromancers, bandit archers, wraiths,
+healing shamans, Warlord Grumsh, and Malachar the Ember Tyrant — whose true
+form ignites at half health with surging attack and speed.
+
+## How it plays
+
+- **Isometric 14×10 battlefields** with ten terrain types. Forest and ruins
+  grant cover (DEF/avoid), peaks are slow but safe, bridges cross rivers,
+  aether crystals boost ATK, lava scorches 4 HP a turn, forts heal.
+- **Full combat forecast** before you commit: damage, hit%, crit% (×1.7),
+  enemy counterattack, terrain bonuses and adjacent-ally support bonuses.
+- **Telegraphed enemy intent** — dashed red lines show exactly who each enemy
+  is hunting, so every turn is a readable puzzle.
+- **Smart enemy AI** targets the weakest hero, prefers killing blows and
+  cover, avoids lava; shamans heal wounded allies; bosses unleash area
+  skills; reinforcements arrive on schedule.
+- **Status effects**: poison, stun, shield bubbles and defense buffs.
+- **Juice everywhere**: particles, arcing projectiles, damage numbers, screen
+  shake, phase banners, ambient embers, floating isles and a dusk sky.
+- **Complete UI**: unit detail panel, minimap, battle log, terrain tooltips,
+  interactive tutorial, undo move, animation speed toggle, localStorage save.
+- **Procedural WebAudio** music loop and sound effects (move, hit, crit,
+  heal, meteor, victory fanfare) with a mute toggle. No audio files.
+- **Keyboard + mouse**: arrows/WASD cursor, Enter select/confirm, Tab cycles
+  heroes, Esc cancels, Space ends the turn, U undoes, M mutes, H helps.
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Cover](screenshots/01-cover.png) | ![Boss](screenshots/02-boss.png) |
+| ![Meteor](screenshots/03-meteor.png) | ![Victory rank S](screenshots/04-victory.png) |
+
+## Running it
+
+Open `game/index.html` in desktop Chrome — it plays fully offline with no
+network requests and no build step. The submission entrypoint `main.ts`
+copies `game/` and `screenshots/` into the output directory
+(`MAKEFUN_OUTPUT_DIR` or `/output`) and writes `dossier.json`.
+
+## Design notes
+
+The game is built around *readable danger*: movement uses Dijkstra over
+per-terrain costs, attack tiles and forecasts are shown before any commitment,
+and enemy intent lines make the coming enemy phase legible — losses feel like
+your decisions, wins feel earned. Support bonuses reward keeping the party
+together, while skills on cooldowns (Meteor, Whirlwind, Shadowstep…) reward
+timing the big turns. Bosses break the pattern on purpose: Grumsh's war roar
+punishes clustering, and Malachar's ignition phase plus Ember Rain force a
+mid-fight re-plan before the throne can be seized.
+
+All rendering is hand-drawn canvas 2D — isometric extruded tiles, gradient
+armor, class-specific weapons, capes, horns and crowns — with a deterministic
+`?shot=1..4` preset that only sets the opening state for screenshots; the
+frames above are the real game rendering itself.
+
+Everything — story, names, art, music and code — is original to this entry.
+Licensed under MIT (see `LICENSE`).
