@@ -1,42 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aurelion Tactics — Ember Crown</title>
-<link rel="stylesheet" href="style.css">
+<title>SKYPOST — Couriers of the Nimbus Isles</title>
+<meta name="description" content="Turn-based tactics on floating sky-islands: 8 courier classes, 22 skills, 10 enemy types, 6 routes, relic drafts and enemy-intent telegraphs.">
+<style>
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: linear-gradient(180deg, #57b8e8, #e8fbff);
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+  }
+  #wrap {
+    position: fixed; inset: 0; display: flex;
+    align-items: center; justify-content: center;
+  }
+  #game {
+    width: min(100vw, calc(100vh * 1.6));
+    height: min(100vh, calc(100vw / 1.6));
+    display: block; touch-action: none;
+    box-shadow: 0 18px 60px rgba(23, 58, 77, 0.35);
+  }
+  #status {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+</style>
 </head>
 <body>
-<div id="app">
-  <header id="topbar">
-    <div id="brand"><span id="brandMark">◆</span> AURELION TACTICS <span id="brandSub">Ember Crown</span></div>
-    <div id="objectiveBar">—</div>
-    <div id="topBtns">
-      <button id="btnHelp" title="Tutorial (H)">? Help</button>
-      <button id="btnSpeed" title="Animation speed">▶ 1×</button>
-      <button id="btnMute" title="Sound (M)">♪ On</button>
-      <button id="btnSave" title="Save campaign">Save</button>
-      <button id="btnEnd" title="End turn (Space)">End Turn ⏭</button>
-    </div>
-  </header>
-  <main id="stage">
-    <section id="boardWrap">
-      <canvas id="board" width="920" height="660"></canvas>
-      <div id="phaseBanner" class="hidden"><div id="phaseText">PLAYER PHASE</div><div id="phaseSub"></div></div>
-      <div id="overlay" class="hidden"></div>
-      <div id="tooltip" class="hidden"></div>
-    </section>
-    <aside id="side">
-      <div id="turnCard" class="card"></div>
-      <canvas id="minimap" width="308" height="118"></canvas>
-      <div id="unitCard" class="card"></div>
-      <div id="forecastCard" class="card hidden"></div>
-      <div id="actionBar"></div>
-      <div id="logCard" class="card"><div class="cardTitle">Battle Log</div><div id="log"></div></div>
-      <div id="keysHint">Arrows/WASD cursor · Enter select · Tab next hero · Esc cancel · Space end turn · U undo · M mute</div>
-    </aside>
-  </main>
+<div id="wrap">
+  <canvas id="game" width="1280" height="800" tabindex="0"
+    aria-label="SKYPOST: turn-based tactics on floating islands. Click a teal tile to move, a red-ringed foe to attack; keys 1-4 choose actions, E ends the turn."></canvas>
 </div>
-<script src="game.js"></script>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./js/main.js"></script>
 </body>
 </html>
